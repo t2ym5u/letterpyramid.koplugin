@@ -1,7 +1,7 @@
 local _ = require("gettext")
 
 return {
-    version     = "1.2.0",
+    version     = "1.2.1",
     fullname    = _("Letter Pyramid"),
     description = _("Build a pyramid of words, one letter more on every row."),
 }
