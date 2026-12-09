@@ -2,6 +2,21 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.2.0] - 2026-12-09
+
+### Added
+- Records (menu → Records): pyramids completed per mode and level, the
+  streak of days with at least one, and the best streak. A puzzle finished
+  with a hint or with the solution shown does not count.
+- A Daily Challenge solved is reported to the Dashboard, whose tile is then
+  marked done on the solve rather than on launch.
+
+### Changed
+- Picks up game-common 1.24.0: the shared Display setting (larger text,
+  thicker grid lines, landscape controls on the left), Records and Daily
+  Challenge solves, board zoom where cells are small.
+
+
 ## [1.1.3] - 2026-12-09
 
 ### Changed

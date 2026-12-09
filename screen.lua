@@ -19,6 +19,7 @@ local _               = require("i18n")
 local T               = require("ffi/util").template
 
 local ScreenBase  = require("screen_base")
+local PuzzleStats = require("puzzle_stats")
 local MenuHelper  = require("menu_helper")
 local Board       = lrequire("board")
 local BoardWidget = lrequire("board_widget")
@@ -94,6 +95,22 @@ end
 
 function LetterPyramidScreen:serializeState()
     return self.board:serialize()
+end
+
+-- Records (game-common's puzzle_stats.lua): a pyramid completed by the
+-- player (not revealed, no hint), its mode and level; a daily pyramid is
+-- reported to the Dashboard.
+local MODE_MSGID = { pyramid = "Pyramid", inverted = "Upside down", diamond = "Diamond" }
+
+function LetterPyramidScreen:solveRecord()
+    local b = self.board
+    if b.result ~= "win" then return nil end
+    return {
+        size     = MODE_MSGID[b.mode] or b.mode,
+        level    = b.level,
+        assisted = (b.hints_used or 0) > 0,
+        daily    = b.daily and PuzzleStats.dayOfSeed(b.daily) or false,
+    }
 end
 
 function LetterPyramidScreen:isRoundOver()
@@ -247,6 +264,8 @@ function LetterPyramidScreen:describeHintStep(step, level)
 end
 
 function LetterPyramidScreen:_restart(daily)
+    -- The Daily Challenge does not go through onNewGame: a new puzzle all the same.
+    self:newPuzzle()
     if daily then
         self.board.lang = self:_lang()
         self.board:newDailyGame()
